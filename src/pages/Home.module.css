@@ -1,0 +1,854 @@
+/* ─── Base ────────────────────────────────────────────── */
+.home {
+    overflow-x: hidden;
+}
+
+/* ─── Hero ────────────────────────────────────────────── */
+.hero {
+    position: relative;
+    color: #fff;
+    padding: 7rem 0 5rem;
+    overflow: hidden;
+    background: #080808;
+}
+
+.heroBg {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 80% 70% at 75% 55%, rgba(135, 25, 10, 0.50) 0%, transparent 70%),
+        linear-gradient(135deg, #080808 0%, #120404 45%, #1d0707 100%);
+    z-index: 0;
+}
+
+.heroBg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+.heroContainer {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    position: relative;
+    z-index: 2;
+}
+
+.heroContent {
+    flex: 1;
+    min-width: 0;
+}
+
+/* ─── Hero badge ──────────────────────────────────────── */
+.heroBadge {
+    display: inline-block;
+    background: rgba(211, 84, 0, 0.16);
+    border: 1px solid rgba(211, 84, 0, 0.35);
+    color: #f08050;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 999px;
+    margin-bottom: 1.4rem;
+}
+
+/* ─── Title ───────────────────────────────────────────── */
+.title {
+    font-size: clamp(2.8rem, 5vw, 5rem);
+    line-height: 1.05;
+    margin-bottom: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.title span {
+    display: block;
+    background: linear-gradient(90deg, #e8622a 0%, #ff9a60 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subtitle {
+    font-size: 1.12rem;
+    color: rgba(255, 255, 255, 0.62);
+    max-width: 470px;
+    margin-bottom: 2.8rem;
+    line-height: 1.7;
+}
+
+/* ─── Hero CTA row ────────────────────────────────────── */
+.heroActions {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* Glowing "Order Now" CTA */
+.glowCta {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: #fff;
+    z-index: 0;
+}
+
+.glowCtaRing {
+    position: absolute;
+    inset: -4px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #e8622a, #ff9255, #e8622a);
+    background-size: 200% 200%;
+    animation: ringRotate 3s linear infinite;
+    filter: blur(6px);
+    opacity: 0.78;
+    z-index: -1;
+    transition: opacity 0.3s, filter 0.3s;
+}
+
+@keyframes ringRotate {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.glowCtaInner {
+    position: relative;
+    display: inline-block;
+    background: linear-gradient(135deg, #c84e00 0%, #e8622a 100%);
+    color: #fff;
+    font-size: 1.05rem;
+    font-weight: 700;
+    padding: 14px 36px;
+    border-radius: 10px;
+    letter-spacing: 0.4px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 24px rgba(211, 84, 0, 0.38);
+}
+
+.glowCta:hover .glowCtaRing {
+    opacity: 1;
+    filter: blur(10px);
+}
+
+.glowCta:hover .glowCtaInner {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 36px rgba(211, 84, 0, 0.55);
+}
+
+.outlineBtn {
+    padding: 14px 30px;
+    font-size: 1.05rem;
+    border-radius: 10px;
+    border-color: rgba(255, 255, 255, 0.22);
+    color: var(--white);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.outlineBtn:hover {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.55);
+    transform: translateY(-2px);
+}
+
+/* ─── Hero single image ────────────────────────────────── */
+.heroImageWrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+}
+
+.heroSingleImg {
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+    border-radius: 18px;
+    display: block;
+    box-shadow:
+        0 32px 80px rgba(0, 0, 0, 0.75),
+        0 0 60px rgba(190, 65, 8, 0.20);
+    object-fit: cover;
+}
+
+/* Ambient glow at collision centre */
+.collisionGlow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(220, 85, 18, 0.62) 0%, rgba(150, 28, 8, 0.28) 45%, transparent 70%);
+    filter: blur(36px);
+    pointer-events: none;
+    z-index: 0;
+    will-change: transform, opacity;
+}
+
+/* Dual rim lights for Scene 2+ */
+.rimLight {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background:
+        radial-gradient(ellipse 30% 80% at 2% 50%, rgba(200, 70, 10, 0.25) 0%, transparent 100%),
+        radial-gradient(ellipse 30% 80% at 98% 50%, rgba(180, 30, 5, 0.22) 0%, transparent 100%);
+    border-radius: 12px;
+}
+
+/* White camera flash on Scene 3 impact */
+.flashOverlay {
+    position: absolute;
+    inset: -40px;
+    background: rgba(255, 255, 255, 0.92);
+    z-index: 50;
+    pointer-events: none;
+    animation: flashFade 0.22s ease-out forwards;
+}
+
+@keyframes flashFade {
+    0% {
+        opacity: 0.9;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/* ─── Ice cubes host ──────────────────────────────────── */
+.iceCubesHost {
+    position: absolute;
+    right: 6%;
+    top: -10px;
+    width: 160px;
+    height: 60px;
+    z-index: 20;
+    pointer-events: none;
+}
+
+.iceCube {
+    position: absolute;
+    border-radius: 6px;
+    background: linear-gradient(135deg,
+            rgba(255, 255, 255, 0.50) 0%,
+            rgba(210, 235, 255, 0.22) 40%,
+            rgba(160, 205, 245, 0.12) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    box-shadow:
+        inset 0 2px 6px rgba(255, 255, 255, 0.30),
+        inset -2px -2px 6px rgba(150, 200, 240, 0.15),
+        0 6px 16px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(3px);
+}
+
+/* ─── Pizza layer ─────────────────────────────────────── */
+.pizzaLayer {
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0;
+    will-change: transform;
+}
+
+.tiltWrapper {
+    transform-style: preserve-3d;
+    transition: transform 0.08s linear;
+    will-change: transform;
+}
+
+/* NO border-radius 50% — natural pizza shape on wooden board */
+.pizzaImg {
+    width: 300px;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+    box-shadow:
+        0 28px 65px rgba(0, 0, 0, 0.70),
+        0 0 55px rgba(190, 65, 8, 0.18);
+}
+
+.pizzaShadow {
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 75%;
+    height: 20px;
+    background: rgba(0, 0, 0, 0.50);
+    border-radius: 50%;
+    filter: blur(14px);
+}
+
+/* ─── Milkshake layer ─────────────────────────────────── */
+.shakeLayer {
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0;
+    will-change: transform;
+}
+
+.shakeImg {
+    width: 145px;
+    height: 300px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 18px 18px 10px 10px;
+    display: block;
+    box-shadow:
+        0 28px 65px rgba(0, 0, 0, 0.70),
+        0 0 45px rgba(90, 35, 8, 0.22);
+}
+
+.shakeShadow {
+    position: absolute;
+    bottom: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 55%;
+    height: 18px;
+    background: rgba(0, 0, 0, 0.45);
+    border-radius: 50%;
+    filter: blur(11px);
+}
+
+/* ─── Anti-gravity splash SVG container ───────────────── */
+.splashContainer {
+    position: absolute;
+    /* Positioned at milkshake top — right side, upper area */
+    top: 18%;
+    right: 8%;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    z-index: 15;
+}
+
+/* ─── Scene 3 tagline overlay ─────────────────────────── */
+.antiGravTagline {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 30;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.taglineText {
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: transparent;
+    background: linear-gradient(90deg, #e8622a, #ffc285, #e8622a);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: taglineShimmer 2.5s linear infinite;
+    text-shadow: none;
+    filter: drop-shadow(0 0 8px rgba(220, 90, 20, 0.55));
+}
+
+@keyframes taglineShimmer {
+    0% {
+        background-position: 0% center;
+    }
+
+    100% {
+        background-position: 200% center;
+    }
+}
+
+/* ─── Scene progress dots ─────────────────────────────── */
+.sceneDots {
+    position: absolute;
+    bottom: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 25;
+}
+
+.sceneDot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transition: background 0.3s, transform 0.3s;
+}
+
+/* ─── Specialties ─────────────────────────────────────── */
+.specialties {
+    padding: 8rem 0;
+    background: var(--light);
+}
+
+.sectionHeader {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.badge {
+    color: var(--primary);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.sectionHeader h2 {
+    font-size: 3.5rem;
+    color: var(--secondary);
+}
+
+.specGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.specCard {
+    background: var(--white);
+    padding: 3.5rem 2.5rem;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+.specIcon {
+    width: 80px;
+    height: 80px;
+    background: rgba(211, 84, 0, 0.08);
+    color: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 2rem;
+}
+
+.specCard h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1.2rem;
+    color: var(--secondary);
+}
+
+.specCard p {
+    color: var(--gray);
+    line-height: 1.6;
+}
+
+/* ─── Special Offers ──────────────────────────────────── */
+.offers {
+    padding: 8rem 0;
+    background: var(--white);
+}
+
+.offersGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+}
+
+.offerCard {
+    background: var(--light);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+}
+
+.offerCard:hover {
+    transform: translateY(-10px);
+}
+
+.offerImage {
+    height: 250px;
+    position: relative;
+    overflow: hidden;
+}
+
+.offerImage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.priceTag {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: var(--primary);
+    color: var(--white);
+    padding: 8px 15px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.offerContent {
+    padding: 2rem;
+}
+
+.offerContent h3 {
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+    color: var(--secondary);
+}
+
+.offerContent p {
+    color: var(--gray);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.offerLink {
+    color: var(--primary);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: gap 0.2s ease;
+}
+
+.offerCard:hover .offerLink {
+    gap: 12px;
+}
+
+.emptyMsg {
+    text-align: center;
+    grid-column: 1 / -1;
+    color: var(--gray);
+    font-style: italic;
+    padding: 3rem;
+}
+
+/* ─── Reviews ─────────────────────────────────────────── */
+.reviews {
+    padding: 8rem 0;
+    background: var(--dark);
+    color: var(--white);
+}
+
+.reviews .sectionHeader h2 {
+    color: var(--white);
+}
+
+.reviewsSubtitle {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 1.1rem;
+    margin-top: 1rem;
+}
+
+.reviewsGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.reviewCard {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 2.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    transition: background 0.3s ease, border-color 0.3s ease;
+    cursor: default;
+}
+
+.reviewCard:hover {
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(211, 84, 0, 0.4);
+}
+
+.quoteIcon {
+    color: var(--primary);
+    opacity: 0.8;
+}
+
+.reviewText {
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.7;
+    font-size: 1rem;
+    flex: 1;
+}
+
+.reviewStars {
+    display: flex;
+    gap: 4px;
+    color: #f59e0b;
+}
+
+.reviewAuthor {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.reviewAvatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: var(--white);
+    font-weight: 700;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.reviewAuthor strong {
+    display: block;
+    color: var(--white);
+    font-size: 1rem;
+}
+
+.reviewAuthor span {
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 0.85rem;
+}
+
+.noReviews {
+    text-align: center;
+    grid-column: 1 / -1;
+    color: rgba(255, 255, 255, 0.5);
+    font-style: italic;
+    padding: 2rem;
+}
+
+/* ─── Review form ─────────────────────────────────────── */
+.reviewFormWrap {
+    margin-top: 5rem;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 3rem;
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.reviewFormTitle {
+    font-size: 1.8rem;
+    color: var(--white);
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.reviewForm {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+}
+
+.formRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.formInput {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    padding: 14px 18px;
+    color: var(--white);
+    font-size: 1rem;
+    transition: border-color 0.2s;
+    font-family: inherit;
+    width: 100%;
+}
+
+.formInput::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+}
+
+.formInput:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.formTextarea {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    padding: 14px 18px;
+    color: var(--white);
+    font-size: 1rem;
+    resize: vertical;
+    font-family: inherit;
+    line-height: 1.6;
+    transition: border-color 0.2s;
+}
+
+.formTextarea::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+}
+
+.formTextarea:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.starPicker {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.starLabel {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 0.9rem;
+}
+
+.starRow {
+    display: flex;
+    gap: 6px;
+}
+
+.starBtn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 2px;
+    line-height: 0;
+    transition: transform 0.15s ease;
+}
+
+.starBtn:hover {
+    transform: scale(1.2);
+}
+
+.starActive {
+    color: #f59e0b;
+}
+
+.starInactive {
+    color: rgba(255, 255, 255, 0.25);
+}
+
+.formError {
+    color: #f87171;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.successToast {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(34, 197, 94, 0.15);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    color: #4ade80;
+    padding: 14px 20px;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+
+.submitBtn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    padding: 14px 32px;
+    font-size: 1rem;
+}
+
+/* ─── Responsive ──────────────────────────────────────── */
+@media (max-width: 992px) {
+    .heroContainer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .subtitle {
+        margin: 0 auto 2.8rem;
+    }
+
+    .heroActions {
+        justify-content: center;
+    }
+
+    .heroImageWrap {
+        width: 100%;
+        margin-top: 2.5rem;
+    }
+
+    .heroSingleImg {
+        max-width: 100%;
+    }
+
+    .specGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .reviewsGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .formRow {
+        grid-template-columns: 1fr;
+    }
+
+    .reviewFormWrap {
+        padding: 2rem 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .pizzaImg {
+        width: 155px;
+        height: 118px;
+    }
+
+    .shakeImg {
+        width: 80px;
+        height: 160px;
+    }
+
+    .collisionStage {
+        min-height: 240px;
+    }
+
+    .iceCubesHost {
+        display: none;
+    }
+
+    /* simplify on very small screens */
+}

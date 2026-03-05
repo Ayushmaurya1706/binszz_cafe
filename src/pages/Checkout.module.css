@@ -1,0 +1,329 @@
+.checkoutPage {
+    padding: 4rem 20px;
+    min-height: 80vh;
+}
+
+.backLink {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gray);
+    margin-bottom: 2rem;
+    transition: var(--transition);
+}
+
+.backLink:hover {
+    color: var(--primary);
+}
+
+.title {
+    margin-bottom: 2.5rem;
+    font-size: 2.5rem;
+}
+
+.checkoutGrid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 2.5rem;
+}
+
+.card {
+    background: var(--white);
+    padding: 2.5rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.card h3 {
+    margin-bottom: 1.5rem;
+    font-size: 1.4rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 1rem;
+}
+
+.emptyCart {
+    text-align: center;
+    padding: 3rem 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.itemList {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.cartItem {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #f5f5f5;
+}
+
+.itemImg {
+    width: 60px;
+    height: 60px;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+}
+
+.itemInfo {
+    flex: 1;
+}
+
+.itemInfo h4 {
+    margin-bottom: 4px;
+}
+
+.itemPrice {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.quantityControls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--gray-light);
+    padding: 6px 12px;
+    border-radius: 50px;
+}
+
+.quantityControls button {
+    color: var(--dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.removeBtn {
+    color: var(--gray);
+    transition: var(--transition);
+}
+
+.removeBtn:hover {
+    color: var(--primary);
+}
+
+.summaryRow {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid #eee;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.totalPrice {
+    color: var(--primary);
+}
+
+.orderBtn {
+    width: 100%;
+    margin-top: 2rem;
+    padding: 1rem;
+    font-size: 1.1rem;
+}
+
+/* Success State */
+.successPage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 70vh;
+}
+
+.successCard {
+    text-align: center;
+    padding: 4rem;
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    max-width: 500px;
+}
+
+.successIcon {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+}
+
+.successCard h2 {
+    margin-bottom: 1rem;
+    color: var(--primary);
+}
+
+.successCard p {
+    color: var(--gray);
+    margin-bottom: 2rem;
+}
+
+@media (max-width: 992px) {
+    .checkoutGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ── Live Order Status Page ───────────────────────── */
+.statusPage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+    padding: 2rem 20px;
+}
+
+.statusCard {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: 3rem 2.5rem;
+    max-width: 560px;
+    width: 100%;
+    text-align: center;
+}
+
+.statusEmoji {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.statusTitle {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    color: var(--dark);
+}
+
+.statusSub {
+    color: var(--gray);
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+}
+
+/* Step progress bar */
+.stepBar {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0;
+    margin: 2rem 0;
+    position: relative;
+}
+
+.stepItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    flex: 1;
+}
+
+.stepDot {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid #ddd;
+    background: #f5f5f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #aaa;
+    transition: all 0.4s ease;
+    z-index: 1;
+}
+
+.stepDone {
+    color: white;
+    box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.15);
+}
+
+.stepLabel {
+    font-size: 0.72rem;
+    color: #aaa;
+    margin-top: 6px;
+    text-align: center;
+    font-weight: 500;
+    max-width: 70px;
+}
+
+.stepLabelDone {
+    color: var(--dark);
+    font-weight: 700;
+}
+
+.stepLine {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    width: 100%;
+    height: 2px;
+    background: #e5e7eb;
+    z-index: 0;
+    transition: background 0.4s;
+}
+
+.stepLineDone {
+    background: #22c55e;
+}
+
+/* Order summary box */
+.orderSummary {
+    background: #f9fafb;
+    border-radius: var(--radius);
+    padding: 1.2rem 1.5rem;
+    text-align: left;
+    margin: 1.5rem 0;
+    font-size: 0.92rem;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--gray);
+}
+
+.orderSummary strong {
+    color: var(--dark);
+}
+
+.orderMoreBtn {
+    margin-top: 0.5rem;
+    width: 100%;
+}
+
+/* Spinner */
+.spinnerWrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.spinner {
+    width: 44px;
+    height: 44px;
+    border: 4px solid #f3f4f6;
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
